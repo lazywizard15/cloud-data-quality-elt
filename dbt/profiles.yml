@@ -1,0 +1,12 @@
+retail_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'postgres') }}"
+      user: "{{ env_var('POSTGRES_USER', 'warehouse') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'warehouse') }}"
+      port: 5432
+      dbname: "{{ env_var('POSTGRES_DB', 'warehouse') }}"
+      schema: analytics
+      threads: 4
