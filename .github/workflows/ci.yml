@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas numpy sqlalchemy pytest
+      - run: pip install pandas numpy sqlalchemy boto3 pytest
       - run: pytest -q
