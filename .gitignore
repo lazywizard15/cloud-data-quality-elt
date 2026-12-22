@@ -11,3 +11,10 @@ venv/
 logs/
 dbt/target/
 dbt/logs/
+data/
+frontend/node_modules/
+frontend/dist/
+infra/.terraform/
+infra/*.tfstate*
+infra/*.tfvars
+infra/*.tfplan

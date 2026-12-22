@@ -25,12 +25,8 @@ with DAG(
         task_id="ingest_transform_load",
         bash_command="python /opt/project/src/pipeline.py --db-url $DATABASE_URL",
     )
-    dbt_test = BashOperator(
-        task_id="dbt_test",
-        bash_command="cd /opt/project/dbt && dbt test --profiles-dir .",
-    )
     dbt_build = BashOperator(
         task_id="dbt_build",
         bash_command="cd /opt/project/dbt && dbt build --profiles-dir .",
     )
-    ingest_transform_load >> dbt_test >> dbt_build
+    ingest_transform_load >> dbt_build

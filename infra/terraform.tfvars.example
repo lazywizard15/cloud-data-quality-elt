@@ -1,0 +1,5 @@
+prefix = "replaceunique"
+location = "eastus"
+# Supply postgres_password and admin_key using TF_VAR_ environment variables.
+# First apply with empty image_tag; build and push the image, then set an immutable tag.
+image_tag = ""

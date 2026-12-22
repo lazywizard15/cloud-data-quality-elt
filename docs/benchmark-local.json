@@ -1,0 +1,36 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux",
+    "machine": "x86_64",
+    "database": "SQLite WAL",
+    "transport": "in-process ASGI TestClient",
+    "storage": "local filesystem"
+  },
+  "generated_base_rows": 200000,
+  "input_bytes": 15830081,
+  "stats": {
+    "total": 201000,
+    "valid": 199600,
+    "quarantined": 402,
+    "duplicates": 998,
+    "failure_rate": 0.002,
+    "alert": false,
+    "reason_counts": {
+      "invalid_status": 201,
+      "quantity_outside_rule": 201
+    },
+    "validation_seconds": 1.490491,
+    "rows_per_second": 134852.88
+  },
+  "worker_seconds": 1.505,
+  "end_to_end_seconds": 1.832,
+  "end_to_end_rows_per_second": 109703.74,
+  "metadata_read": {
+    "requests": 200,
+    "threads": 8,
+    "median_ms": 26.941,
+    "p95_ms": 43.848,
+    "requests_per_second": 282.19
+  }
+}
