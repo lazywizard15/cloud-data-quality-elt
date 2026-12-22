@@ -8,3 +8,5 @@ data
 infra
 *.db
 .env
+frontend/playwright-report/
+frontend/test-results/

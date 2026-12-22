@@ -74,7 +74,7 @@ In a second terminal in the repository root (activate the same venv):
 python -m platform_service.worker
 ```
 
-Both processes default to the same SQLite database and `data/platform` local object storage. Create a workspace as above. SQLite is intended for a local demo, not distributed deployment. See [API and operations](docs/operations.md) and [Azure deployment](docs/azure.md).
+Both processes default to the same SQLite database and `data/platform` local object storage. Create a workspace as above. SQLite is intended for a local demo, not distributed deployment. See [API and operations](docs/operations.md) and [Azure deployment](docs/azure.md), including a one-shot, credit-protected deploy/test/teardown script.
 
 ## Verification
 

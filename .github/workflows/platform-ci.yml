@@ -55,3 +55,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t dq-platform:ci .
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DQ_ADMIN_KEY: ci-test-only-not-a-production-secret
+      DQ_E2E_URL: http://127.0.0.1:8000
+      DATABASE_URL: sqlite:///data/ci-browser.db
+      DQ_STORAGE_DIR: data/ci-browser-objects
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-platform.txt
+      - run: cd frontend && npm ci && npm run build && npx playwright install --with-deps chromium
+      - name: Start local API and worker; verify actual UI
+        run: |
+          mkdir -p data
+          python -m uvicorn platform_service.asgi:app --host 127.0.0.1 --port 8000 >/tmp/dq-api.log 2>&1 &
+          API_PID=$!
+          trap 'kill "$API_PID" "${WORKER_PID:-}" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/health/ready && break
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/health/ready
+          python -m platform_service.worker >/tmp/dq-worker.log 2>&1 &
+          WORKER_PID=$!
+          cd frontend
+          npm run test:e2e
