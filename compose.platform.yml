@@ -1,0 +1,25 @@
+# Run together with the original docker-compose.yml.
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://warehouse:warehouse@postgres:5432/warehouse
+      DQ_STORAGE_DIR: /app/data/objects
+      DQ_ADMIN_KEY: ${DQ_ADMIN_KEY:?Set DQ_ADMIN_KEY first}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["platform_objects:/app/data"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  worker:
+    build: .
+    command: ["python", "-m", "platform_service.worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://warehouse:warehouse@postgres:5432/warehouse
+      DQ_STORAGE_DIR: /app/data/objects
+    volumes: ["platform_objects:/app/data"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  platform_objects:
