@@ -46,3 +46,22 @@ terraform -chdir=infra plan -destroy -var="image_tag=$TAG" -out=tfplan
 terraform -chdir=infra apply tfplan
 ```
 Verify the resource group is gone and check billing. Key Vault soft-deletion may retain the name for its retention period. Deleting resources also deletes demo data. Back up anything needed first.
+
+## Zero out-of-pocket credit demo (recommended)
+
+For an eligible personal Azure free or education subscription with active credits, the one-shot script checks that the subscription's Azure spending limit is **On** before creating anything. It will refuse pay-as-you-go subscriptions, will not upgrade a subscription or remove its spending limit, uses first-party services only, and makes a fresh random resource group for each run. Azure credits may still be consumed; Microsoft notes that the spending limit does not block every category of charge. The script is not an unconditional guarantee of free Azure usage.
+
+Prerequisites: Git, Azure CLI, Terraform >=1.6, Python 3, Node.js/npm and sufficient permissions/credits. On macOS, if necessary: `brew install azure-cli node python` and `brew tap hashicorp/tap && brew install hashicorp/tap/terraform`. Confirm credits and spending protection in your Azure portal; never upgrade the subscription for this demo.
+
+```bash
+az login
+az account list -o table
+az account set --subscription "<YOUR CREDIT-BACKED SUBSCRIPTION ID>"
+bash scripts/azure_credit_demo.sh
+```
+
+The script requires the explicit word DEMO before provisioning. It initializes Terraform and installs the test browser first, provisions the infrastructure, builds a clean committed image in ACR, deploys Azure Container Apps, verifies readiness, drives the actual React UI with Playwright, checks operator/viewer and cross-tenant access, and runs a 20,000-row synthetic HTTPS benchmark. It records only sanitized results in an ignored local `data/azure-demo-*.json` receipt. No tokens or screenshots of credentials are saved by the test. Browser and API assertions must pass to produce the receipt.
+
+On completion or most errors/signals, it removes the **new** resource group and confirms deletion. An abrupt machine shutdown or failed ARM deletion may prevent cleanup; the script reports any unverified deletion and name of the group to inspect. Check the portal's resource group and billing views afterwards. Do not leave a failed deployment running. The receipt is a historical verification result, not a permanent public demo URL. Live provisioning has not been executed by the repository's automated CI.
+
+Official information: [Azure spending limit](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit), [Azure for Students FAQ](https://learn.microsoft.com/en-us/azure/education-hub/faq).

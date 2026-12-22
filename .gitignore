@@ -18,3 +18,5 @@ infra/.terraform/
 infra/*.tfstate*
 infra/*.tfvars
 infra/*.tfplan
+frontend/playwright-report/
+frontend/test-results/
